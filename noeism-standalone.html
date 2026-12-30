@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="noeism — мінімалістичний 3D-простір для нотаток, стікерів і міні-застосунків" />
+    <title>noeism — 3D нотатник</title>
+    <style>
+:root {
+  --bg: #f3f3ed;
+  --paper: #ffffff;
+  --ink: #151515;
+  --muted: #6f6f68;
+  --line: #d9d9d0;
+  --accent: #c8ff4d;
+  --accent-dark: #1d2b00;
+  --danger: #ff5c35;
+  --shadow: 0 24px 60px rgba(21, 21, 21, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 32px;
+  background: rgba(243, 243, 237, 0.88);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  font-size: 24px;
+}
+
+.nav {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.nav-btn {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #54d62c;
+  box-shadow: 0 0 0 4px rgba(84, 214, 44, 0.14);
+}
+
+main {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 42px 0 80px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+  animation: enter 0.35s ease both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 34px 0 56px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: clamp(54px, 8vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -0.075em;
+}
+
+h1 span {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: -0.05em;
+}
+
+.lead {
+  max-width: 520px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.hero-symbols {
+  display: flex;
+  gap: 12px;
+  font-size: clamp(32px, 5vw, 64px);
+}
+
+.hero-symbols span {
+  display: grid;
+  width: 1.2em;
+  height: 1.2em;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--paper);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 28px 0 24px;
+}
+
+.section-head h2 {
+  margin-right: auto;
+}
+
+.inline-form {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  outline: none;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(21, 21, 21, 0.08);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-dark);
+}
+
+.btn.ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.btn.danger {
+  border-color: transparent;
+  background: transparent;
+  color: var(--danger);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.notebook-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 42px 28px;
+  padding: 30px 12px 50px;
+  perspective: 1200px;
+}
+
+.notebook-3d {
+  position: relative;
+  min-height: 280px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: rotateY(-16deg) rotateX(4deg);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.notebook-3d:hover {
+  transform: rotateY(8deg) rotateX(-2deg) translateY(-10px);
+  filter: drop-shadow(0 30px 24px rgba(21, 21, 21, 0.18));
+}
+
+.notebook-cover {
+  position: absolute;
+  inset: 0 18px 18px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  border: 2px solid var(--ink);
+  border-radius: 8px 20px 20px 8px;
+  background: var(--cover, var(--accent));
+  box-shadow: inset 10px 0 0 rgba(21, 21, 21, 0.12);
+  text-align: left;
+  transform: translateZ(18px);
+}
+
+.notebook-cover::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 12px;
+  width: 2px;
+  background: rgba(21, 21, 21, 0.25);
+}
+
+.notebook-cover strong {
+  font-size: 28px;
+  letter-spacing: -0.05em;
+}
+
+.notebook-cover small {
+  font-weight: 700;
+}
+
+.notebook-symbol {
+  font-size: 34px;
+}
+
+.notebook-pages {
+  position: absolute;
+  inset: 12px 0 0 18px;
+  border: 2px solid var(--ink);
+  border-radius: 4px 16px 16px 4px;
+  background: repeating-linear-gradient(to bottom, #fff 0, #fff 5px, #e8e8df 6px);
+  transform: translateZ(0);
+}
+
+.notebook-title {
+  margin: 0 auto;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.notebook-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  min-height: 620px;
+}
+
+.notes-panel,
+.panel,
+.editor {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--paper);
+}
+
+.notes-panel {
+  padding: 16px;
+}
+
+.notes-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.note-item {
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.note-item:hover,
+.note-item.active {
+  border-color: var(--line);
+  background: var(--bg);
+}
+
+.note-item strong,
+.note-item small {
+  display: block;
+}
+
+.note-item small {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+}
+
+.title-input {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 8px 0 18px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.title-input:focus {
+  box-shadow: none;
+}
+
+#note-content {
+  flex: 1;
+  min-height: 360px;
+  border: 0;
+  padding: 24px 0;
+  background: transparent;
+  font-size: 18px;
+}
+
+#note-content:focus {
+  box-shadow: none;
+}
+
+.editor-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.editor-footer input {
+  max-width: 320px;
+}
+
+#save-status {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(320px, 1.2fr);
+  gap: 20px;
+}
+
+.panel {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  padding: 24px;
+}
+
+.panel label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+input[type="color"] {
+  height: 50px;
+  padding: 5px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status-text,
+.hint {
+  min-height: 20px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.preview-panel {
+  justify-items: stretch;
+}
+
+.sticker-preview {
+  display: grid;
+  min-height: 420px;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--muted);
+  text-align: center;
+}
+
+.sticker-preview span {
+  font-size: 64px;
+}
+
+.sticker-preview img {
+  width: min(100%, 420px);
+  height: auto;
+}
+
+#cutout-canvas {
+  width: 100%;
+  height: auto;
+  min-height: 320px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(45deg, #e7e7df 25%, transparent 25%) 0 0 / 24px 24px,
+    linear-gradient(-45deg, #e7e7df 25%, transparent 25%) 0 12px / 24px 24px,
+    linear-gradient(45deg, transparent 75%, #e7e7df 75%) 12px -12px / 24px 24px,
+    linear-gradient(-45deg, transparent 75%, #e7e7df 75%) -12px 0 / 24px 24px,
+    #f7f7f2;
+}
+
+#mini-app-preview {
+  width: 100%;
+  min-height: 420px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+}
+
+.file-label input {
+  padding: 10px;
+}
+
+@media (max-width: 860px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 14px 20px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    margin-left: 0;
+  }
+
+  .status {
+    margin-left: auto;
+  }
+
+  .hero,
+  .section-head,
+  .notebook-layout,
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .section-head {
+    display: grid;
+  }
+
+  .inline-form {
+    margin-left: 0;
+  }
+
+  .notebook-layout {
+    display: grid;
+  }
+
+  .editor-footer {
+    flex-wrap: wrap;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" data-view="notebooks"><span class="brand-mark">✴️</span> noeism</a>
+      <nav class="nav" aria-label="Головна навігація">
+        <button class="nav-btn active" data-view="notebooks">Блокноти</button>
+        <button class="nav-btn" data-view="stickers">Sticker Studio</button>
+        <button class="nav-btn" data-view="cutout">Cutout</button>
+        <button class="nav-btn" data-view="mini-apps">Mini Apps</button>
+      </nav>
+      <div class="status"><span class="status-dot"></span> локальний простір</div>
+    </header>
+
+    <main>
+      <section id="view-notebooks" class="view active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">✴️ 3D простір для нотаток</p>
+            <h1>Ідеї мають<br /><span>форму.</span></h1>
+            <p class="lead">Мінімалістичний 3D-блокнот для нотаток, стікерів, фото й маленьких застосунків.</p>
+          </div>
+          <div class="hero-symbols" aria-hidden="true"><span>🟢</span><span>◼️</span><span>⚡️</span></div>
+        </div>
+        <div class="section-head">
+          <h2>Твої блокноти</h2>
+          <form id="new-notebook-form" class="inline-form">
+            <input id="new-notebook-title" placeholder="Назва нового блокнота" required />
+            <button class="btn primary" type="submit">＋ Створити</button>
+          </form>
+        </div>
+        <div id="notebook-shelf" class="notebook-shelf"></div>
+      </section>
+
+      <section id="view-notebook" class="view">
+        <div class="section-head">
+          <button class="btn ghost" data-view="notebooks">← Усі блокноти</button>
+          <div id="notebook-title" class="notebook-title"></div>
+          <button id="new-note-btn" class="btn primary">＋ Нотатка</button>
+        </div>
+        <div class="notebook-layout">
+          <aside class="notes-panel">
+            <input id="note-search" type="search" placeholder="Пошук нотаток..." />
+            <div id="notes-list" class="notes-list"></div>
+          </aside>
+          <article class="editor">
+            <input id="note-title" class="title-input" placeholder="Заголовок" />
+            <textarea id="note-content" placeholder="Почни писати..."></textarea>
+            <div class="editor-footer">
+              <input id="note-tags" placeholder="теги через кому" />
+              <span id="save-status"></span>
+              <button id="delete-note" class="btn danger">Видалити</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-stickers" class="view">
+        <div class="section-head">
+          <div><p class="eyebrow">AI Sticker Studio</p><h2>Створи свій стікер</h2></div>
+        </div>
+        <div class="tool-grid">
+          <div class="panel">
+            <label>Опис стікера<textarea id="sticker-prompt" placeholder="Наприклад: косий котик із зеленою зіркою"></textarea></label>
+            <div class="field-row">
+              <label>Емодзі<input id="sticker-emoji" value="🟢" maxlength="4" /></label>
+              <label>Колір<input id="sticker-color" type="color" value="#c8ff4d" /></label>
+            </div>
+            <div class="button-row">
+              <button id="sticker-ai" class="btn primary">✦ Створити з AI</button>
+              <button id="sticker-local" class="btn">Локальний варіант</button>
+            </div>
+            <p id="sticker-status" class="status-text"></p>
+          </div>
+          <div class="panel preview-panel">
+            <div id="sticker-preview" class="sticker-preview"><span>✴️</span><p>Тут з’явиться стікер</p></div>
+            <button id="sticker-download" class="btn" disabled>Завантажити</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-cutout" class="view">
+        <div class="section-head">
+          <div><p class="eyebrow">Cutout</p><h2>Виріж об’єкт із фото</h2></div>
+        </div>
+        <div class="tool-grid">
+          <div class="panel">
+            <label class="file-label">Фото<input id="cutout-file" type="file" accept="image/*" /></label>
+            <button id="cutout-remove" class="btn primary" disabled>Вирізати фон</button>
+            <p class="hint">Фон видаляється локально у браузері. Фото не завантажується на сервер.</p>
+            <button id="cutout-download" class="btn" disabled>Завантажити PNG</button>
+          </div>
+          <div class="panel preview-panel"><canvas id="cutout-canvas" width="640" height="480"></canvas></div>
+        </div>
+      </section>
+
+      <section id="view-mini-apps" class="view">
+        <div class="section-head">
+          <div><p class="eyebrow">Mini App Builder</p><h2>Створи міні-застосунок</h2></div>
+        </div>
+        <div class="tool-grid">
+          <div class="panel">
+            <label>Що має робити застосунок?<textarea id="mini-app-prompt" placeholder="Лічильник із зеленою кнопкою"></textarea></label>
+            <label>Локальний шаблон
+              <select id="mini-app-template">
+                <option value="counter">Лічильник</option>
+                <option value="timer">Таймер</option>
+                <option value="note">Швидка нотатка</option>
+              </select>
+            </label>
+            <div class="button-row">
+              <button id="mini-app-ai" class="btn primary">✦ Створити з AI</button>
+              <button id="mini-app-local" class="btn">Локальний шаблон</button>
+            </div>
+            <p id="mini-app-status" class="status-text"></p>
+          </div>
+          <div class="panel preview-panel"><iframe id="mini-app-preview" title="Міні-застосунок" sandbox="allow-scripts"></iframe></div>
+        </div>
+      </section>
+    </main>
+    <script>
+const STORAGE_KEY = 'noeism.state.v1';
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+const now = () => new Date().toISOString();
+const palette = ['#c8ff4d', '#ff8a5c', '#8fd3ff', '#ffd166', '#d7b5ff'];
+
+function createDefaultState() {
+  return {
+    notebooks: [
+      {
+        id: uid(),
+        title: 'Ідеї',
+        color: palette[0],
+        notes: [
+          {
+            id: uid(),
+            title: 'Вітаємо в noeism',
+            content: 'Це твій 3D-простір для ідей. Створи блокнот, додай нотатку або перейди до Sticker Studio.',
+            tags: ['старт'],
+            updatedAt: now()
+          }
+        ]
+      }
+    ],
+    activeNotebookId: null,
+    activeNoteId: null
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {
+  }
+  return createDefaultState();
+}
+
+let state = loadState();
+let stickerData = null;
+let stickerFormat = 'png';
+let cutoutImage = null;
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function activeNotebook() {
+  return state.notebooks.find((notebook) => notebook.id === state.activeNotebookId);
+}
+
+function activeNote() {
+  return activeNotebook()?.notes.find((note) => note.id === state.activeNoteId);
+}
+
+function showView(name) {
+  $$('.view').forEach((view) => view.classList.toggle('active', view.id === `view-${name}`));
+  $$('.nav-btn').forEach((button) => button.classList.toggle('active', button.dataset.view === name));
+  if (name === 'notebooks') renderNotebooks();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-view]');
+  if (!trigger) return;
+  event.preventDefault();
+  showView(trigger.dataset.view);
+});
+
+function renderNotebooks() {
+  const shelf = $('#notebook-shelf');
+  shelf.innerHTML = '';
+  state.notebooks.forEach((notebook) => {
+    const card = document.createElement('button');
+    card.className = 'notebook-3d';
+    card.style.setProperty('--cover', notebook.color);
+    const pages = document.createElement('span');
+    pages.className = 'notebook-pages';
+    const cover = document.createElement('span');
+    cover.className = 'notebook-cover';
+    const symbol = document.createElement('span');
+    symbol.className = 'notebook-symbol';
+    symbol.textContent = '✴️';
+    const title = document.createElement('strong');
+    title.textContent = notebook.title;
+    const count = document.createElement('small');
+    count.textContent = `${notebook.notes.length} нотаток`;
+    cover.append(symbol, title, count);
+    card.append(pages, cover);
+    card.addEventListener('click', () => openNotebook(notebook.id));
+    shelf.append(card);
+  });
+}
+
+function openNotebook(id) {
+  state.activeNotebookId = id;
+  state.activeNoteId = null;
+  persist();
+  const notebook = activeNotebook();
+  if (!notebook) return;
+  $('#notebook-title').textContent = notebook.title;
+  $('#note-search').value = '';
+  renderNotes();
+  clearEditor();
+  showView('notebook');
+  if (notebook.notes[0]) openNote(notebook.notes[0].id);
+}
+
+function renderNotes(filter = '') {
+  const notebook = activeNotebook();
+  const list = $('#notes-list');
+  list.innerHTML = '';
+  if (!notebook) return;
+  const query = filter.trim().toLowerCase();
+  const notes = notebook.notes.filter((note) => {
+    const haystack = `${note.title} ${note.content} ${note.tags.join(' ')}`.toLowerCase();
+    return haystack.includes(query);
+  });
+  notes.forEach((note) => {
+    const button = document.createElement('button');
+    button.className = `note-item${note.id === state.activeNoteId ? ' active' : ''}`;
+    const title = document.createElement('strong');
+    title.textContent = note.title || 'Без назви';
+    const meta = document.createElement('small');
+    meta.textContent = note.tags.length ? note.tags.map((tag) => `#${tag}`).join(' ') : 'нотатка';
+    button.append(title, meta);
+    button.addEventListener('click', () => openNote(note.id));
+    list.append(button);
+  });
+}
+
+function openNote(id) {
+  const note = activeNotebook()?.notes.find((item) => item.id === id);
+  if (!note) return;
+  state.activeNoteId = id;
+  persist();
+  $('#note-title').value = note.title;
+  $('#note-content').value = note.content;
+  $('#note-tags').value = note.tags.join(', ');
+  $('#save-status').textContent = '';
+  renderNotes($('#note-search').value);
+}
+
+function clearEditor() {
+  $('#note-title').value = '';
+  $('#note-content').value = '';
+  $('#note-tags').value = '';
+  $('#save-status').textContent = '';
+}
+
+function saveActiveNote() {
+  const note = activeNote();
+  if (!note) return;
+  note.title = $('#note-title').value;
+  note.content = $('#note-content').value;
+  note.tags = $('#note-tags').value.split(',').map((tag) => tag.trim()).filter(Boolean);
+  note.updatedAt = now();
+  persist();
+  $('#save-status').textContent = 'Збережено';
+}
+
+$('#new-notebook-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const input = $('#new-notebook-title');
+  const title = input.value.trim();
+  if (!title) return;
+  const notebook = {
+    id: uid(),
+    title,
+    color: palette[state.notebooks.length % palette.length],
+    notes: []
+  };
+  state.notebooks.push(notebook);
+  persist();
+  input.value = '';
+  renderNotebooks();
+  openNotebook(notebook.id);
+});
+
+$('#new-note-btn').addEventListener('click', () => {
+  const notebook = activeNotebook();
+  if (!notebook) return;
+  const note = { id: uid(), title: 'Нова нотатка', content: '', tags: [], updatedAt: now() };
+  notebook.notes.unshift(note);
+  persist();
+  openNote(note.id);
+});
+
+$('#delete-note').addEventListener('click', () => {
+  const notebook = activeNotebook();
+  const note = activeNote();
+  if (!notebook || !note || !window.confirm('Видалити нотатку?')) return;
+  notebook.notes = notebook.notes.filter((item) => item.id !== note.id);
+  state.activeNoteId = null;
+  persist();
+  clearEditor();
+  renderNotes($('#note-search').value);
+});
+
+$('#note-search').addEventListener('input', (event) => renderNotes(event.target.value));
+['#note-title', '#note-content', '#note-tags'].forEach((selector) => {
+  $(selector).addEventListener('input', saveActiveNote);
+  $(selector).addEventListener('change', () => renderNotes($('#note-search').value));
+});
+
+async function aiRequest(path, payload) {
+  if (location.protocol === 'file:') throw new Error('AI_NOT_CONFIGURED');
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `HTTP_${response.status}`);
+  return data;
+}
+
+function aiErrorMessage(error) {
+  if (error.message === 'AI_NOT_CONFIGURED') return 'AI ще не налаштовано. Додай MISTRAL_API_KEY на сервері або скористайся локальною кнопкою.';
+  if (error.message === 'PROMPT_REQUIRED') return 'Спочатку опиши, що створити.';
+  return `Не вдалося створити: ${error.message}`;
+}
+
+function roundedRect(ctx, x, y, width, height, radius) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + width, y, x + width, y + height, radius);
+  ctx.arcTo(x + width, y + height, x, y + height, radius);
+  ctx.arcTo(x, y + height, x, y, radius);
+  ctx.arcTo(x, y, x + width, y, radius);
+  ctx.closePath();
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(/\s+/);
+  let line = '';
+  let offsetY = y;
+  words.forEach((word) => {
+    const testLine = line ? `${line} ${word}` : word;
+    if (ctx.measureText(testLine).width > maxWidth && line) {
+      ctx.fillText(line, x, offsetY);
+      line = word;
+      offsetY += lineHeight;
+    } else {
+      line = testLine;
+    }
+  });
+  if (line) ctx.fillText(line, x, offsetY);
+}
+
+function setStickerPreview(src, format) {
+  stickerData = src;
+  stickerFormat = format;
+  const preview = $('#sticker-preview');
+  preview.innerHTML = '';
+  const image = new Image();
+  image.alt = 'Створений стікер';
+  image.src = src;
+  preview.append(image);
+  $('#sticker-download').disabled = false;
+}
+
+function createLocalSticker() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const color = $('#sticker-color').value;
+  const emoji = $('#sticker-emoji').value || '✴️';
+  const prompt = $('#sticker-prompt').value.trim() || 'ноєзм';
+  ctx.clearRect(0, 0, 512, 512);
+  roundedRect(ctx, 36, 36, 440, 440, 92);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.lineWidth = 12;
+  ctx.strokeStyle = '#151515';
+  ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '170px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+  ctx.fillText(emoji, 256, 220);
+  ctx.fillStyle = '#151515';
+  ctx.font = '700 34px system-ui, sans-serif';
+  wrapText(ctx, prompt, 256, 382, 390, 42);
+  setStickerPreview(canvas.toDataURL('image/png'), 'png');
+  $('#sticker-status').textContent = 'Локальний стікер готовий.';
+}
+
+$('#sticker-local').addEventListener('click', createLocalSticker);
+
+$('#sticker-ai').addEventListener('click', async () => {
+  const prompt = $('#sticker-prompt').value.trim();
+  const status = $('#sticker-status');
+  if (!prompt) {
+    status.textContent = 'Спочатку опиши стікер.';
+    return;
+  }
+  status.textContent = 'Генерую стікер...';
+  try {
+    const data = await aiRequest('/api/ai/sticker', {
+      prompt,
+      emoji: $('#sticker-emoji').value,
+      color: $('#sticker-color').value
+    });
+    setStickerPreview(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(data.svg)}`, 'svg');
+    status.textContent = 'AI-стікер готовий.';
+  } catch (error) {
+    status.textContent = aiErrorMessage(error);
+  }
+});
+
+$('#sticker-download').addEventListener('click', () => {
+  if (!stickerData) return;
+  const link = document.createElement('a');
+  link.href = stickerData;
+  link.download = stickerFormat === 'png' ? 'noeism-sticker.png' : 'noeism-sticker.svg';
+  link.click();
+});
+
+$('#cutout-file').addEventListener('change', (event) => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const image = new Image();
+  const objectUrl = URL.createObjectURL(file);
+  image.onload = () => {
+    cutoutImage = image;
+    URL.revokeObjectURL(objectUrl);
+    const canvas = $('#cutout-canvas');
+    const scale = Math.min(1, 960 / Math.max(image.width, image.height));
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    $('#cutout-remove').disabled = false;
+    $('#cutout-download').disabled = false;
+  };
+  image.src = objectUrl;
+});
+
+function removeBackground() {
+  if (!cutoutImage) return;
+  const canvas = $('#cutout-canvas');
+  const ctx = canvas.getContext('2d');
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const { data, width, height } = imageData;
+  const corners = [0, (width - 1) * 4, (height - 1) * width * 4, (width * height - 1) * 4];
+  const background = [0, 1, 2].map((channel) => corners.reduce((sum, index) => sum + data[index + channel], 0) / corners.length);
+  const visited = new Uint8Array(width * height);
+  const stack = [];
+  const visit = (x, y) => {
+    if (x < 0 || y < 0 || x >= width || y >= height) return;
+    const index = y * width + x;
+    if (visited[index]) return;
+    visited[index] = 1;
+    stack.push(index);
+  };
+  for (let x = 0; x < width; x += 1) {
+    visit(x, 0);
+    visit(x, height - 1);
+  }
+  for (let y = 0; y < height; y += 1) {
+    visit(0, y);
+    visit(width - 1, y);
+  }
+  while (stack.length) {
+    const index = stack.pop();
+    const pixel = index * 4;
+    const red = data[pixel] - background[0];
+    const green = data[pixel + 1] - background[1];
+    const blue = data[pixel + 2] - background[2];
+    if (Math.sqrt(red * red + green * green + blue * blue) > 58) continue;
+    data[pixel + 3] = 0;
+    const x = index % width;
+    const y = Math.floor(index / width);
+    visit(x + 1, y);
+    visit(x - 1, y);
+    visit(x, y + 1);
+    visit(x, y - 1);
+  }
+  ctx.putImageData(imageData, 0, 0);
+  $('#cutout-download').disabled = false;
+}
+
+$('#cutout-remove').addEventListener('click', removeBackground);
+
+$('#cutout-download').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = $('#cutout-canvas').toDataURL('image/png');
+  link.download = 'noeism-cutout.png';
+  link.click();
+});
+
+const miniAppTemplates = {
+  counter: () => `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#f3f3ed;color:#151515;font-family:system-ui}main{text-align:center}p{letter-spacing:.2em}button{width:64px;height:64px;margin:8px;border:2px solid #151515;border-radius:50%;background:#c8ff4d;font-size:28px;cursor:pointer}h1{font-size:72px;margin:12px}</style></head><body><main><p>NOEISM</p><h1 id="count">0</h1><button id="minus">−</button><button id="plus">+</button></main><script>let count=0;const el=document.getElementById('count');document.getElementById('plus').onclick=()=>{count+=1;el.textContent=count};document.getElementById('minus').onclick=()=>{count-=1;el.textContent=count};<\/script></body></html>`,
+  timer: () => `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#151515;color:#c8ff4d;font-family:system-ui}main{text-align:center}h1{font-size:64px;font-variant-numeric:tabular-nums}button{padding:14px 24px;border:0;border-radius:999px;background:#c8ff4d;font-weight:700;cursor:pointer}</style></head><body><main><h1 id="time">05:00</h1><button id="toggle">Старт</button></main><script>let seconds=300;let timer=null;const el=document.getElementById('time');const render=()=>{el.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')};document.getElementById('toggle').onclick=()=>{if(timer){clearInterval(timer);timer=null;document.getElementById('toggle').textContent='Старт'}else{timer=setInterval(()=>{if(seconds>0){seconds-=1;render()}else{clearInterval(timer);timer=null;document.getElementById('toggle').textContent='Старт'}},1000);document.getElementById('toggle').textContent='Пауза'}};<\/script></body></html>`,
+  note: () => `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#ffd166;color:#151515;font-family:system-ui}main{width:min(90%,420px)}textarea{width:100%;min-height:180px;padding:18px;border:2px solid #151515;border-radius:18px;background:#fff;font:inherit;resize:vertical}p{font-weight:800;letter-spacing:.12em}</style></head><body><main><p>QUICK NOTE</p><textarea id="note" placeholder="Запиши думку..."></textarea></main></body></html>`
+};
+
+function withCsp(html) {
+  const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">`;
+  if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, (match) => `${match}${csp}`);
+  return `${csp}${html}`;
+}
+
+function showMiniApp(html, statusSelector) {
+  $('#mini-app-preview').srcdoc = withCsp(html);
+  $(statusSelector).textContent = 'Готово. Застосунок запущено в ізольованій пісочниці.';
+}
+
+$('#mini-app-local').addEventListener('click', () => {
+  const template = $('#mini-app-template').value;
+  showMiniApp(miniAppTemplates[template](), '#mini-app-status');
+});
+
+$('#mini-app-ai').addEventListener('click', async () => {
+  const prompt = $('#mini-app-prompt').value.trim();
+  const status = $('#mini-app-status');
+  if (!prompt) {
+    status.textContent = 'Спочатку опиши міні-застосунок.';
+    return;
+  }
+  status.textContent = 'Генерую міні-застосунок...';
+  try {
+    const data = await aiRequest('/api/ai/mini-app', { prompt });
+    showMiniApp(data.html, '#mini-app-status');
+  } catch (error) {
+    status.textContent = aiErrorMessage(error);
+  }
+});
+
+renderNotebooks();
+showView('notebooks');
+
+</script>
+  </body>
+</html>

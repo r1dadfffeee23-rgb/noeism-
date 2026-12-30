@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="noeism — мінімалістичний 3D-простір для нотаток, стікерів і міні-застосунків" />
-    <title>noeism — 3D нотатник</title>
+    <meta name="description" content="noeism — мінімалістичний простір для папок, записників і ідей" />
+    <title>noeism — записник</title>
     <style>
 :root {
   --bg: #f3f3ed;
@@ -15,709 +15,316 @@
   --accent: #c8ff4d;
   --accent-dark: #1d2b00;
   --danger: #ff5c35;
-  --shadow: 0 24px 60px rgba(21, 21, 21, 0.12);
 }
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 18px 32px;
-  background: rgba(243, 243, 237, 0.88);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(18px);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  text-decoration: none;
-}
-
-.brand-mark {
-  font-size: 24px;
-}
-
-.nav {
-  display: flex;
-  gap: 6px;
-  margin-left: auto;
-}
-
-.nav-btn {
-  padding: 9px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.nav-btn:hover,
-.nav-btn.active {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #54d62c;
-  box-shadow: 0 0 0 4px rgba(84, 214, 44, 0.14);
-}
-
-main {
-  width: min(1180px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: 42px 0 80px;
-}
-
-.view {
-  display: none;
-}
-
-.view.active {
-  display: block;
-  animation: enter 0.35s ease both;
-}
-
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  padding: 34px 0 56px;
-}
-
-.eyebrow {
-  margin: 0 0 14px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-h1,
-h2,
-p {
-  margin-top: 0;
-}
-
-h1 {
-  margin-bottom: 20px;
-  font-size: clamp(54px, 8vw, 104px);
-  line-height: 0.92;
-  letter-spacing: -0.075em;
-}
-
-h1 span {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
-}
-
-h2 {
-  margin-bottom: 0;
-  font-size: clamp(28px, 4vw, 44px);
-  letter-spacing: -0.05em;
-}
-
-.lead {
-  max-width: 520px;
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.55;
-}
-
-.hero-symbols {
-  display: flex;
-  gap: 12px;
-  font-size: clamp(32px, 5vw, 64px);
-}
-
-.hero-symbols span {
-  display: grid;
-  width: 1.2em;
-  height: 1.2em;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--paper);
-}
-
-.section-head {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin: 28px 0 24px;
-}
-
-.section-head h2 {
-  margin-right: auto;
-}
-
-.inline-form {
-  display: flex;
-  gap: 10px;
-  margin-left: auto;
-}
-
-input,
-textarea,
-select {
-  width: 100%;
-  padding: 13px 15px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  outline: none;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(21, 21, 21, 0.08);
-}
-
-textarea {
-  min-height: 120px;
-  resize: vertical;
-  line-height: 1.5;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 18px;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-}
-
-.btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-}
-
-.btn.primary {
-  background: var(--accent);
-  color: var(--accent-dark);
-}
-
-.btn.ghost {
-  border-color: transparent;
-  background: transparent;
-}
-
-.btn.danger {
-  border-color: transparent;
-  background: transparent;
-  color: var(--danger);
-}
-
-.btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
-
-.notebook-shelf {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 42px 28px;
-  padding: 30px 12px 50px;
-  perspective: 1200px;
-}
-
-.notebook-3d {
-  position: relative;
-  min-height: 280px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  transform: rotateY(-16deg) rotateX(4deg);
-  transition: transform 0.35s ease, filter 0.35s ease;
-}
-
-.notebook-3d:hover {
-  transform: rotateY(8deg) rotateX(-2deg) translateY(-10px);
-  filter: drop-shadow(0 30px 24px rgba(21, 21, 21, 0.18));
-}
-
-.notebook-cover {
-  position: absolute;
-  inset: 0 18px 18px 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 24px;
-  border: 2px solid var(--ink);
-  border-radius: 8px 20px 20px 8px;
-  background: var(--cover, var(--accent));
-  box-shadow: inset 10px 0 0 rgba(21, 21, 21, 0.12);
-  text-align: left;
-  transform: translateZ(18px);
-}
-
-.notebook-cover::after {
-  content: "";
-  position: absolute;
-  top: 12px;
-  bottom: 12px;
-  left: 12px;
-  width: 2px;
-  background: rgba(21, 21, 21, 0.25);
-}
-
-.notebook-cover strong {
-  font-size: 28px;
-  letter-spacing: -0.05em;
-}
-
-.notebook-cover small {
-  font-weight: 700;
-}
-
-.notebook-symbol {
-  font-size: 34px;
-}
-
-.notebook-pages {
-  position: absolute;
-  inset: 12px 0 0 18px;
-  border: 2px solid var(--ink);
-  border-radius: 4px 16px 16px 4px;
-  background: repeating-linear-gradient(to bottom, #fff 0, #fff 5px, #e8e8df 6px);
-  transform: translateZ(0);
-}
-
-.notebook-title {
-  margin: 0 auto;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-}
-
-.notebook-layout {
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 20px;
-  min-height: 620px;
-}
-
-.notes-panel,
-.panel,
-.editor {
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--paper);
-}
-
-.notes-panel {
-  padding: 16px;
-}
-
-.notes-list {
-  display: grid;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.note-item {
-  padding: 14px;
-  border: 1px solid transparent;
-  border-radius: 16px;
-  background: transparent;
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-}
-
-.note-item:hover,
-.note-item.active {
-  border-color: var(--line);
-  background: var(--bg);
-}
-
-.note-item strong,
-.note-item small {
-  display: block;
-}
-
-.note-item small {
-  margin-top: 6px;
-  color: var(--muted);
-}
-
-.editor {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-}
-
-.title-input {
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  padding: 8px 0 18px;
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-}
-
-.title-input:focus {
-  box-shadow: none;
-}
-
-#note-content {
-  flex: 1;
-  min-height: 360px;
-  border: 0;
-  padding: 24px 0;
-  background: transparent;
-  font-size: 18px;
-}
-
-#note-content:focus {
-  box-shadow: none;
-}
-
-.editor-footer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-}
-
-.editor-footer input {
-  max-width: 320px;
-}
-
-#save-status {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.tool-grid {
-  display: grid;
-  grid-template-columns: minmax(280px, 0.8fr) minmax(320px, 1.2fr);
-  gap: 20px;
-}
-
-.panel {
-  display: grid;
-  gap: 18px;
-  align-content: start;
-  padding: 24px;
-}
-
-.panel label {
-  display: grid;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.field-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-input[type="color"] {
-  height: 50px;
-  padding: 5px;
-}
-
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.status-text,
-.hint {
-  min-height: 20px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.preview-panel {
-  justify-items: stretch;
-}
-
-.sticker-preview {
-  display: grid;
-  min-height: 420px;
-  place-items: center;
-  align-content: center;
-  gap: 12px;
-  border: 1px dashed var(--line);
-  border-radius: 18px;
-  background: var(--bg);
-  color: var(--muted);
-  text-align: center;
-}
-
-.sticker-preview span {
-  font-size: 64px;
-}
-
-.sticker-preview img {
-  width: min(100%, 420px);
-  height: auto;
-}
-
-#cutout-canvas {
-  width: 100%;
-  height: auto;
-  min-height: 320px;
-  border: 1px dashed var(--line);
-  border-radius: 18px;
-  background:
-    linear-gradient(45deg, #e7e7df 25%, transparent 25%) 0 0 / 24px 24px,
-    linear-gradient(-45deg, #e7e7df 25%, transparent 25%) 0 12px / 24px 24px,
-    linear-gradient(45deg, transparent 75%, #e7e7df 75%) 12px -12px / 24px 24px,
-    linear-gradient(-45deg, transparent 75%, #e7e7df 75%) -12px 0 / 24px 24px,
-    #f7f7f2;
-}
-
-#mini-app-preview {
-  width: 100%;
-  min-height: 420px;
-  border: 1px dashed var(--line);
-  border-radius: 18px;
-  background: var(--bg);
-}
-
-.file-label input {
-  padding: 10px;
-}
-
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 18px 32px; background: rgba(243, 243, 237, 0.88); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -0.04em; text-decoration: none; }
+.brand-mark { font-size: 24px; }
+.status { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: var(--muted); font-size: 13px; }
+.status-dot { width: 9px; height: 9px; border-radius: 50%; background: #54d62c; box-shadow: 0 0 0 4px rgba(84, 214, 44, 0.14); }
+main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 42px 0 80px; }
+.view { display: none; }
+.view.active { display: block; animation: enter 0.35s ease both; }
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 34px 0 56px; }
+.eyebrow { margin: 0 0 14px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 20px; font-size: clamp(54px, 8vw, 104px); line-height: 0.92; letter-spacing: -0.075em; }
+h1 span { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+h2 { margin-bottom: 0; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.05em; }
+h3 { margin-bottom: 14px; font-size: 22px; letter-spacing: -0.03em; }
+.lead { max-width: 520px; margin-bottom: 0; color: var(--muted); font-size: 18px; line-height: 1.55; }
+.hero-symbols { display: flex; gap: 12px; font-size: clamp(32px, 5vw, 64px); }
+.hero-symbols span { display: grid; width: 1.2em; height: 1.2em; place-items: center; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
+.section-head { display: flex; align-items: center; gap: 18px; margin: 28px 0 24px; }
+.section-head h2 { margin-right: auto; }
+.inline-form { display: flex; gap: 10px; margin-left: auto; }
+input, textarea, select { width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px; outline: none; background: var(--paper); color: var(--ink); }
+input:focus, textarea:focus, select:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(21, 21, 21, 0.08); }
+textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+input[type="checkbox"] { width: auto; }
+input[type="color"] { height: 50px; padding: 5px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 700; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn.primary { background: var(--accent); color: var(--accent-dark); }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn.danger { border-color: transparent; background: transparent; color: var(--danger); }
+.btn:disabled { cursor: not-allowed; opacity: 0.45; }
+.notebook-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 42px 28px; padding: 30px 12px 50px; perspective: 1200px; }
+.notebook-3d { position: relative; min-height: 280px; padding: 0; border: 0; background: transparent; cursor: pointer; transform-style: preserve-3d; transform: rotateY(-16deg) rotateX(4deg); transition: transform 0.35s ease, filter 0.35s ease; }
+.notebook-3d:hover { transform: rotateY(8deg) rotateX(-2deg) translateY(-10px); filter: drop-shadow(0 30px 24px rgba(21, 21, 21, 0.18)); }
+.notebook-cover { position: absolute; inset: 0 18px 18px 0; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; border: 2px solid var(--ink); border-radius: 8px 20px 20px 8px; background: var(--cover, var(--accent)); box-shadow: inset 10px 0 0 rgba(21, 21, 21, 0.12); text-align: left; transform: translateZ(18px); }
+.notebook-cover::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 12px; width: 2px; background: rgba(21, 21, 21, 0.25); }
+.notebook-cover strong { font-size: 28px; letter-spacing: -0.05em; }
+.notebook-cover small { font-weight: 700; }
+.notebook-symbol { font-size: 34px; }
+.notebook-pages { position: absolute; inset: 12px 0 0 18px; border: 2px solid var(--ink); border-radius: 4px 16px 16px 4px; background: repeating-linear-gradient(to bottom, #fff 0, #fff 5px, #e8e8df 6px); transform: translateZ(0); }
+.notebook-title { margin: 0 auto; font-size: 24px; font-weight: 800; letter-spacing: -0.04em; }
+.notebook-layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; min-height: 700px; }
+.notes-panel, .panel, .workspace { border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
+.notes-panel { padding: 16px; align-self: start; }
+.notes-list { display: grid; gap: 8px; margin-top: 14px; }
+.note-item { padding: 14px; border: 1px solid transparent; border-radius: 16px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.note-item:hover, .note-item.active { border-color: var(--line); background: var(--bg); }
+.note-item strong, .note-item small { display: block; }
+.note-item small { margin-top: 6px; color: var(--muted); }
+.workspace { position: relative; overflow: hidden; background: linear-gradient(135deg, #fff 0%, #c8ff4d33 100%); }
+.workspace-head { display: flex; align-items: flex-start; gap: 16px; padding: 24px 24px 0; }
+.title-input { flex: 1; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 8px 0 18px; font-size: 34px; font-weight: 800; letter-spacing: -0.04em; }
+.title-input:focus { box-shadow: none; }
+.workspace-actions { display: flex; align-items: center; gap: 10px; padding-top: 8px; }
+#save-status { color: var(--muted); font-size: 13px; }
+.note-lock { margin: 16px 24px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.75); color: var(--muted); }
+.workspace-nav { display: flex; gap: 6px; overflow-x: auto; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+.workspace-tab { flex: 0 0 auto; padding: 9px 13px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+.workspace-tab:hover, .workspace-tab.active { background: var(--ink); color: var(--paper); }
+.tab-panel { display: none; padding: 20px 24px 28px; }
+.tab-panel.active { display: block; }
+.panel { display: grid; gap: 16px; align-content: start; margin-bottom: 16px; padding: 22px; }
+.panel label { display: grid; gap: 8px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.panel .checkbox { display: flex; align-items: center; gap: 10px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+#note-content { flex: 1; min-height: 320px; border: 0; padding: 20px 0; background: transparent; font-size: 18px; }
+#note-content:focus { box-shadow: none; }
+#note-content.blurred { filter: blur(1.4px); }
+#note-content.blurred:focus { filter: none; }
+.editor-footer { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+.hint, .status-text { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.tool-grid { display: grid; grid-template-columns: minmax(280px, 0.8fr) minmax(320px, 1.2fr); gap: 20px; }
+.preview-panel { justify-items: stretch; }
+.sticker-preview { display: grid; min-height: 360px; place-items: center; align-content: center; gap: 12px; border: 1px dashed var(--line); border-radius: 18px; background: var(--bg); color: var(--muted); text-align: center; }
+.sticker-preview span { font-size: 64px; }
+.sticker-preview img { width: min(100%, 420px); height: auto; }
+#cutout-canvas { width: 100%; height: auto; min-height: 320px; border: 1px dashed var(--line); border-radius: 18px; background: #f7f7f2; }
+#mini-app-preview { width: 100%; min-height: 360px; border: 1px dashed var(--line); border-radius: 18px; background: var(--bg); }
+.file-label input { padding: 10px; }
+.memory-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.memory-card { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); }
+.memory-card p { margin: 0; color: var(--muted); line-height: 1.5; }
+.heatmap { display: grid; grid-template-rows: repeat(7, 12px); grid-auto-flow: column; gap: 3px; overflow-x: auto; padding: 4px; }
+.heat-cell { width: 12px; height: 12px; border-radius: 3px; background: #e7e7df; }
+.heat-cell[data-level="1"] { background: #e2f7a8; }
+.heat-cell[data-level="2"] { background: #c8ff4d; }
+.heat-cell[data-level="3"] { background: #9be31f; }
+.heat-cell[data-level="4"] { background: #5ea800; }
+#freeform-canvas { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; background: #fff; touch-action: none; cursor: crosshair; }
+.canvas-tool.active { background: var(--accent); color: var(--accent-dark); }
+.assistant-output { min-height: 140px; padding: 16px; border: 1px dashed var(--line); border-radius: 18px; background: var(--bg); white-space: pre-wrap; line-height: 1.55; }
 @media (max-width: 860px) {
-  .topbar {
-    flex-wrap: wrap;
-    padding: 14px 20px;
-  }
-
-  .nav {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    margin-left: 0;
-  }
-
-  .status {
-    margin-left: auto;
-  }
-
-  .hero,
-  .section-head,
-  .notebook-layout,
-  .tool-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero,
-  .section-head {
-    display: grid;
-  }
-
-  .inline-form {
-    margin-left: 0;
-  }
-
-  .notebook-layout {
-    display: grid;
-  }
-
-  .editor-footer {
-    flex-wrap: wrap;
-  }
+  .topbar { padding: 14px 20px; }
+  .hero, .section-head, .notebook-layout, .tool-grid, .field-row { display: grid; grid-template-columns: 1fr; }
+  .inline-form { margin-left: 0; }
+  .workspace-head { flex-direction: column; }
+  .workspace-actions { padding-top: 0; }
 }
 
 </style>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" data-view="notebooks"><span class="brand-mark">✴️</span> noeism</a>
-      <nav class="nav" aria-label="Головна навігація">
-        <button class="nav-btn active" data-view="notebooks">Блокноти</button>
-        <button class="nav-btn" data-view="stickers">Sticker Studio</button>
-        <button class="nav-btn" data-view="cutout">Cutout</button>
-        <button class="nav-btn" data-view="mini-apps">Mini Apps</button>
-      </nav>
+      <a class="brand" href="#" data-view="home"><span class="brand-mark">✴️</span> noeism</a>
       <div class="status"><span class="status-dot"></span> локальний простір</div>
     </header>
 
     <main>
-      <section id="view-notebooks" class="view active">
+      <section id="view-home" class="view active">
         <div class="hero">
           <div>
-            <p class="eyebrow">✴️ 3D простір для нотаток</p>
+            <p class="eyebrow">✴️ 3D простір для ідей</p>
             <h1>Ідеї мають<br /><span>форму.</span></h1>
-            <p class="lead">Мінімалістичний 3D-блокнот для нотаток, стікерів, фото й маленьких застосунків.</p>
+            <p class="lead">Створи папку на головному екрані, а весь робочий простір записника — усередині.</p>
           </div>
           <div class="hero-symbols" aria-hidden="true"><span>🟢</span><span>◼️</span><span>⚡️</span></div>
         </div>
         <div class="section-head">
-          <h2>Твої блокноти</h2>
-          <form id="new-notebook-form" class="inline-form">
-            <input id="new-notebook-title" placeholder="Назва нового блокнота" required />
+          <h2>Твої папки</h2>
+          <form id="new-folder-form" class="inline-form">
+            <input id="new-folder-title" placeholder="Назва нової папки" required />
             <button class="btn primary" type="submit">＋ Створити</button>
           </form>
         </div>
-        <div id="notebook-shelf" class="notebook-shelf"></div>
+        <div id="folder-shelf" class="notebook-shelf"></div>
       </section>
 
       <section id="view-notebook" class="view">
         <div class="section-head">
-          <button class="btn ghost" data-view="notebooks">← Усі блокноти</button>
+          <button class="btn ghost" data-view="home">← Усі папки</button>
           <div id="notebook-title" class="notebook-title"></div>
-          <button id="new-note-btn" class="btn primary">＋ Нотатка</button>
+          <button id="new-note-btn" class="btn primary">＋ Запис</button>
         </div>
         <div class="notebook-layout">
           <aside class="notes-panel">
-            <input id="note-search" type="search" placeholder="Пошук нотаток..." />
+            <input id="note-search" type="search" placeholder="Пошук записів..." />
             <div id="notes-list" class="notes-list"></div>
           </aside>
-          <article class="editor">
-            <input id="note-title" class="title-input" placeholder="Заголовок" />
-            <textarea id="note-content" placeholder="Почни писати..."></textarea>
-            <div class="editor-footer">
-              <input id="note-tags" placeholder="теги через кому" />
-              <span id="save-status"></span>
-              <button id="delete-note" class="btn danger">Видалити</button>
+          <article id="workspace" class="workspace">
+            <div class="workspace-head">
+              <input id="note-title" class="title-input" placeholder="Заголовок запису" />
+              <div class="workspace-actions">
+                <span id="save-status"></span>
+                <button id="delete-note" class="btn danger">Видалити</button>
+              </div>
+            </div>
+            <div id="note-lock" class="note-lock" hidden></div>
+            <nav class="workspace-nav" aria-label="Розділи записника">
+              <button class="workspace-tab active" data-tab="note">Нотатка</button>
+              <button class="workspace-tab" data-tab="memory">Пам’ять</button>
+              <button class="workspace-tab" data-tab="write">Письмо</button>
+              <button class="workspace-tab" data-tab="canvas">Полотно</button>
+              <button class="workspace-tab" data-tab="stickers">Стікери</button>
+              <button class="workspace-tab" data-tab="cutout">Cutout</button>
+              <button class="workspace-tab" data-tab="mini-apps">Mini Apps</button>
+              <button class="workspace-tab" data-tab="assistant">AI</button>
+            </nav>
+
+            <div id="tab-note" class="tab-panel active">
+              <div class="panel">
+                <div class="field-row">
+                  <label>Настрій
+                    <select id="note-mood">
+                      <option value="🟢">🟢 спокій</option>
+                      <option value="⚡️">⚡️ енергія</option>
+                      <option value="🌧️">🌧️ дощ</option>
+                      <option value="🔥">🔥 натхнення</option>
+                      <option value="🌙">🌙 тиша</option>
+                      <option value="◼️">◼️ нейтрально</option>
+                    </select>
+                  </label>
+                  <label>Теги<input id="note-tags" placeholder="теги через кому" /></label>
+                </div>
+                <textarea id="note-content" placeholder="Почни писати..."></textarea>
+                <div class="editor-footer"><span id="note-meta" class="hint"></span></div>
+              </div>
+            </div>
+
+            <div id="tab-memory" class="tab-panel">
+              <div class="panel">
+                <h3>Цей день рік тому</h3>
+                <div id="memory-cards" class="memory-cards"></div>
+              </div>
+              <div class="panel">
+                <h3>Випадкова думка дня</h3>
+                <p id="random-thought" class="hint"></p>
+              </div>
+              <div class="panel">
+                <h3>Капсула часу</h3>
+                <label>Відкрити запис<input id="capsule-date" type="datetime-local" /></label>
+                <div class="button-row">
+                  <button id="set-capsule" class="btn primary">Закрити до дати</button>
+                  <button id="clear-capsule" class="btn ghost">Розкрити</button>
+                </div>
+                <p id="capsule-status" class="status-text"></p>
+                <label class="checkbox"><input id="temporary-note" type="checkbox" /> Тимчасовий запис на 24 години</label>
+              </div>
+            </div>
+
+            <div id="tab-write" class="tab-panel">
+              <div class="panel">
+                <h3>Режим письма</h3>
+                <div class="field-row">
+                  <label>Тривалість
+                    <select id="typewriter-duration"><option value="5">5 хвилин</option><option value="10">10 хвилин</option></select>
+                  </label>
+                  <label class="checkbox"><input id="blur-previous" type="checkbox" /> Розмивати попередній текст</label>
+                </div>
+                <button id="start-typewriter" class="btn primary">Увімкнути режим</button>
+                <p id="typewriter-status" class="status-text"></p>
+              </div>
+              <div class="panel">
+                <h3>Атмосфера</h3>
+                <label>Локація або контекст<input id="note-location" placeholder="Наприклад: під дощем" /></label>
+                <button id="locate-note" class="btn">Визначити локацію</button>
+                <p id="location-status" class="status-text"></p>
+              </div>
+              <div class="panel">
+                <h3>Графік активності</h3>
+                <div id="activity-heatmap" class="heatmap"></div>
+              </div>
+            </div>
+
+            <div id="tab-canvas" class="tab-panel">
+              <div class="panel">
+                <div class="button-row">
+                  <button class="btn canvas-tool active" data-tool="draw">✎ Малювати</button>
+                  <button class="btn canvas-tool" data-tool="arrow">↗ Стрілка</button>
+                  <button class="btn canvas-tool" data-tool="sticker">✴️ Стікер</button>
+                  <button class="btn canvas-tool" data-tool="note">▣ Нотатка</button>
+                  <button id="clear-canvas" class="btn danger">Очистити</button>
+                </div>
+                <canvas id="freeform-canvas" width="900" height="560"></canvas>
+                <p class="hint">Вибери інструмент і працюй безпосередньо на полотні запису.</p>
+              </div>
+            </div>
+
+            <div id="tab-stickers" class="tab-panel">
+              <div class="tool-grid">
+                <div class="panel">
+                  <label>Опис стікера<textarea id="sticker-prompt" placeholder="Наприклад: косий котик із зеленою зіркою"></textarea></label>
+                  <div class="field-row">
+                    <label>Емодзі<input id="sticker-emoji" value="🟢" maxlength="4" /></label>
+                    <label>Колір<input id="sticker-color" type="color" value="#c8ff4d" /></label>
+                  </div>
+                  <div class="button-row">
+                    <button id="sticker-ai" class="btn primary">✦ Створити з AI</button>
+                    <button id="sticker-local" class="btn">Локальний варіант</button>
+                  </div>
+                  <p id="sticker-status" class="status-text"></p>
+                </div>
+                <div class="panel preview-panel">
+                  <div id="sticker-preview" class="sticker-preview"><span>✴️</span><p>Тут з’явиться стікер</p></div>
+                  <button id="sticker-download" class="btn" disabled>Завантажити</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-cutout" class="tab-panel">
+              <div class="tool-grid">
+                <div class="panel">
+                  <label class="file-label">Фото<input id="cutout-file" type="file" accept="image/*" /></label>
+                  <button id="cutout-remove" class="btn primary" disabled>Вирізати фон</button>
+                  <p class="hint">Фон видаляється локально у браузері.</p>
+                  <button id="cutout-download" class="btn" disabled>Завантажити PNG</button>
+                </div>
+                <div class="panel preview-panel"><canvas id="cutout-canvas" width="640" height="480"></canvas></div>
+              </div>
+            </div>
+
+            <div id="tab-mini-apps" class="tab-panel">
+              <div class="tool-grid">
+                <div class="panel">
+                  <label>Що має робити застосунок?<textarea id="mini-app-prompt" placeholder="Лічильник із зеленою кнопкою"></textarea></label>
+                  <label>Локальний шаблон
+                    <select id="mini-app-template"><option value="counter">Лічильник</option><option value="timer">Таймер</option><option value="note">Швидка нотатка</option></select>
+                  </label>
+                  <div class="button-row">
+                    <button id="mini-app-ai" class="btn primary">✦ Створити з AI</button>
+                    <button id="mini-app-local" class="btn">Локальний шаблон</button>
+                  </div>
+                  <p id="mini-app-status" class="status-text"></p>
+                </div>
+                <div class="panel preview-panel"><iframe id="mini-app-preview" title="Міні-застосунок" sandbox="allow-scripts"></iframe></div>
+              </div>
+            </div>
+
+            <div id="tab-assistant" class="tab-panel">
+              <div class="panel">
+                <h3>AI-асистент запису</h3>
+                <p class="hint">Використовує текст поточного запису або власний вставлений текст.</p>
+                <div class="button-row">
+                  <button id="assistant-tasks" class="btn primary">Перетворити хаос на задачі</button>
+                  <button id="assistant-contradictions" class="btn">Знайти суперечності</button>
+                </div>
+                <textarea id="assistant-input" placeholder="Або встав текст окремо..."></textarea>
+                <div id="assistant-output" class="assistant-output"></div>
+                <p id="assistant-status" class="status-text"></p>
+              </div>
             </div>
           </article>
-        </div>
-      </section>
-
-      <section id="view-stickers" class="view">
-        <div class="section-head">
-          <div><p class="eyebrow">AI Sticker Studio</p><h2>Створи свій стікер</h2></div>
-        </div>
-        <div class="tool-grid">
-          <div class="panel">
-            <label>Опис стікера<textarea id="sticker-prompt" placeholder="Наприклад: косий котик із зеленою зіркою"></textarea></label>
-            <div class="field-row">
-              <label>Емодзі<input id="sticker-emoji" value="🟢" maxlength="4" /></label>
-              <label>Колір<input id="sticker-color" type="color" value="#c8ff4d" /></label>
-            </div>
-            <div class="button-row">
-              <button id="sticker-ai" class="btn primary">✦ Створити з AI</button>
-              <button id="sticker-local" class="btn">Локальний варіант</button>
-            </div>
-            <p id="sticker-status" class="status-text"></p>
-          </div>
-          <div class="panel preview-panel">
-            <div id="sticker-preview" class="sticker-preview"><span>✴️</span><p>Тут з’явиться стікер</p></div>
-            <button id="sticker-download" class="btn" disabled>Завантажити</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="view-cutout" class="view">
-        <div class="section-head">
-          <div><p class="eyebrow">Cutout</p><h2>Виріж об’єкт із фото</h2></div>
-        </div>
-        <div class="tool-grid">
-          <div class="panel">
-            <label class="file-label">Фото<input id="cutout-file" type="file" accept="image/*" /></label>
-            <button id="cutout-remove" class="btn primary" disabled>Вирізати фон</button>
-            <p class="hint">Фон видаляється локально у браузері. Фото не завантажується на сервер.</p>
-            <button id="cutout-download" class="btn" disabled>Завантажити PNG</button>
-          </div>
-          <div class="panel preview-panel"><canvas id="cutout-canvas" width="640" height="480"></canvas></div>
-        </div>
-      </section>
-
-      <section id="view-mini-apps" class="view">
-        <div class="section-head">
-          <div><p class="eyebrow">Mini App Builder</p><h2>Створи міні-застосунок</h2></div>
-        </div>
-        <div class="tool-grid">
-          <div class="panel">
-            <label>Що має робити застосунок?<textarea id="mini-app-prompt" placeholder="Лічильник із зеленою кнопкою"></textarea></label>
-            <label>Локальний шаблон
-              <select id="mini-app-template">
-                <option value="counter">Лічильник</option>
-                <option value="timer">Таймер</option>
-                <option value="note">Швидка нотатка</option>
-              </select>
-            </label>
-            <div class="button-row">
-              <button id="mini-app-ai" class="btn primary">✦ Створити з AI</button>
-              <button id="mini-app-local" class="btn">Локальний шаблон</button>
-            </div>
-            <p id="mini-app-status" class="status-text"></p>
-          </div>
-          <div class="panel preview-panel"><iframe id="mini-app-preview" title="Міні-застосунок" sandbox="allow-scripts"></iframe></div>
         </div>
       </section>
     </main>
@@ -728,26 +335,41 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const now = () => new Date().toISOString();
 const palette = ['#c8ff4d', '#ff8a5c', '#8fd3ff', '#ffd166', '#d7b5ff'];
+const moodColors = { '🟢': '#c8ff4d', '⚡️': '#ffd166', '🌧️': '#8fd3ff', '🔥': '#ff8a5c', '🌙': '#d7b5ff', '◼️': '#d9d9d0' };
+
+function normalizeNote(note, folderId) {
+  return {
+    id: note.id || uid(),
+    folderId: note.folderId || folderId,
+    title: note.title || '',
+    content: note.content || '',
+    tags: Array.isArray(note.tags) ? note.tags : [],
+    mood: note.mood || '🟢',
+    location: note.location || '',
+    createdAt: note.createdAt || note.updatedAt || now(),
+    updatedAt: note.updatedAt || now(),
+    capsuleUntil: note.capsuleUntil || null,
+    temporary: Boolean(note.temporary),
+    expiresAt: note.expiresAt || null,
+    archived: Boolean(note.archived),
+    canvasItems: Array.isArray(note.canvasItems) ? note.canvasItems : [],
+    typewriterUntil: note.typewriterUntil || 0,
+    blurPrevious: Boolean(note.blurPrevious)
+  };
+}
 
 function createDefaultState() {
+  const folderId = uid();
+  const createdAt = now();
+  const oneYearAgo = new Date();
+  oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
   return {
-    notebooks: [
-      {
-        id: uid(),
-        title: 'Ідеї',
-        color: palette[0],
-        notes: [
-          {
-            id: uid(),
-            title: 'Вітаємо в noeism',
-            content: 'Це твій 3D-простір для ідей. Створи блокнот, додай нотатку або перейди до Sticker Studio.',
-            tags: ['старт'],
-            updatedAt: now()
-          }
-        ]
-      }
+    folders: [{ id: folderId, title: 'Ідеї', color: palette[0], createdAt }],
+    notes: [
+      normalizeNote({ id: uid(), title: 'Вітаємо в noeism', content: 'Тепер уся робота з ідеєю відбувається всередині записника: пам’ять, письмо, полотно, стікери й AI.', tags: ['старт'], mood: '🟢', createdAt, updatedAt: createdAt }, folderId),
+      normalizeNote({ id: uid(), title: 'Ідея рік тому', content: 'Стара думка: створити щось маленьке, але своє.', tags: ['архів'], mood: '🌙', createdAt: oneYearAgo.toISOString(), updatedAt: oneYearAgo.toISOString() }, folderId)
     ],
-    activeNotebookId: null,
+    activeFolderId: null,
     activeNoteId: null
   };
 }
@@ -755,7 +377,18 @@ function createDefaultState() {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.folders && parsed.notes) {
+        parsed.notes = parsed.notes.map((note) => normalizeNote(note, note.folderId));
+        return parsed;
+      }
+      if (parsed.notebooks) {
+        const folders = parsed.notebooks.map((notebook) => ({ id: notebook.id, title: notebook.title, color: notebook.color, createdAt: notebook.createdAt || now() }));
+        const notes = parsed.notebooks.flatMap((notebook) => notebook.notes.map((note) => normalizeNote({ ...note, folderId: notebook.id }, notebook.id)));
+        return { folders, notes, activeFolderId: parsed.activeNotebookId || null, activeNoteId: parsed.activeNoteId || null };
+      }
+    }
   } catch {
   }
   return createDefaultState();
@@ -765,23 +398,45 @@ let state = loadState();
 let stickerData = null;
 let stickerFormat = 'png';
 let cutoutImage = null;
+let canvasTool = 'draw';
+let canvasDrawing = null;
 
 function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-function activeNotebook() {
-  return state.notebooks.find((notebook) => notebook.id === state.activeNotebookId);
+function activeFolder() {
+  return state.folders.find((folder) => folder.id === state.activeFolderId);
 }
 
 function activeNote() {
-  return activeNotebook()?.notes.find((note) => note.id === state.activeNoteId);
+  return state.notes.find((note) => note.id === state.activeNoteId && note.folderId === state.activeFolderId);
+}
+
+function folderNotes() {
+  return state.notes.filter((note) => note.folderId === state.activeFolderId);
+}
+
+function isLocked(note) {
+  return Boolean(note.capsuleUntil && Date.parse(note.capsuleUntil) > Date.now());
+}
+
+function archiveExpiredNotes() {
+  let changed = false;
+  state.notes.forEach((note) => {
+    if (!note.temporary) return;
+    if (!note.expiresAt) note.expiresAt = new Date(Date.parse(note.createdAt) + 86400000).toISOString();
+    if (Date.parse(note.expiresAt) <= Date.now() && !note.archived) {
+      note.archived = true;
+      changed = true;
+    }
+  });
+  if (changed) persist();
 }
 
 function showView(name) {
   $$('.view').forEach((view) => view.classList.toggle('active', view.id === `view-${name}`));
-  $$('.nav-btn').forEach((button) => button.classList.toggle('active', button.dataset.view === name));
-  if (name === 'notebooks') renderNotebooks();
+  if (name === 'home') renderFolders();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -792,13 +447,13 @@ document.addEventListener('click', (event) => {
   showView(trigger.dataset.view);
 });
 
-function renderNotebooks() {
-  const shelf = $('#notebook-shelf');
+function renderFolders() {
+  const shelf = $('#folder-shelf');
   shelf.innerHTML = '';
-  state.notebooks.forEach((notebook) => {
+  state.folders.forEach((folder) => {
     const card = document.createElement('button');
     card.className = 'notebook-3d';
-    card.style.setProperty('--cover', notebook.color);
+    card.style.setProperty('--cover', folder.color);
     const pages = document.createElement('span');
     pages.className = 'notebook-pages';
     const cover = document.createElement('span');
@@ -807,47 +462,45 @@ function renderNotebooks() {
     symbol.className = 'notebook-symbol';
     symbol.textContent = '✴️';
     const title = document.createElement('strong');
-    title.textContent = notebook.title;
+    title.textContent = folder.title;
     const count = document.createElement('small');
-    count.textContent = `${notebook.notes.length} нотаток`;
+    count.textContent = `${state.notes.filter((note) => note.folderId === folder.id).length} записів`;
     cover.append(symbol, title, count);
     card.append(pages, cover);
-    card.addEventListener('click', () => openNotebook(notebook.id));
+    card.addEventListener('click', () => openFolder(folder.id));
     shelf.append(card);
   });
 }
 
-function openNotebook(id) {
-  state.activeNotebookId = id;
+function openFolder(id) {
+  state.activeFolderId = id;
   state.activeNoteId = null;
   persist();
-  const notebook = activeNotebook();
-  if (!notebook) return;
-  $('#notebook-title').textContent = notebook.title;
+  const folder = activeFolder();
+  if (!folder) return;
+  $('#notebook-title').textContent = folder.title;
   $('#note-search').value = '';
   renderNotes();
-  clearEditor();
+  clearWorkspace();
   showView('notebook');
-  if (notebook.notes[0]) openNote(notebook.notes[0].id);
+  const notes = folderNotes();
+  if (notes[0]) openNote(notes[0].id);
 }
 
 function renderNotes(filter = '') {
-  const notebook = activeNotebook();
   const list = $('#notes-list');
   list.innerHTML = '';
-  if (!notebook) return;
   const query = filter.trim().toLowerCase();
-  const notes = notebook.notes.filter((note) => {
-    const haystack = `${note.title} ${note.content} ${note.tags.join(' ')}`.toLowerCase();
-    return haystack.includes(query);
-  });
+  const notes = folderNotes()
+    .filter((note) => `${note.title} ${note.content} ${note.tags.join(' ')}`.toLowerCase().includes(query))
+    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
   notes.forEach((note) => {
     const button = document.createElement('button');
     button.className = `note-item${note.id === state.activeNoteId ? ' active' : ''}`;
     const title = document.createElement('strong');
     title.textContent = note.title || 'Без назви';
     const meta = document.createElement('small');
-    meta.textContent = note.tags.length ? note.tags.map((tag) => `#${tag}`).join(' ') : 'нотатка';
+    meta.textContent = [note.mood, note.tags.map((tag) => `#${tag}`).join(' '), isLocked(note) ? '🔒' : '', note.archived ? 'архів' : ''].filter(Boolean).join(' ');
     button.append(title, meta);
     button.addEventListener('click', () => openNote(note.id));
     list.append(button);
@@ -855,77 +508,422 @@ function renderNotes(filter = '') {
 }
 
 function openNote(id) {
-  const note = activeNotebook()?.notes.find((item) => item.id === id);
+  const note = state.notes.find((item) => item.id === id && item.folderId === state.activeFolderId);
   if (!note) return;
   state.activeNoteId = id;
   persist();
+  const locked = isLocked(note);
   $('#note-title').value = note.title;
-  $('#note-content').value = note.content;
+  $('#note-content').value = locked ? '' : note.content;
   $('#note-tags').value = note.tags.join(', ');
+  $('#note-mood').value = note.mood;
+  $('#note-location').value = note.location;
+  ['#note-title', '#note-content', '#note-tags', '#note-mood', '#note-location'].forEach((selector) => {
+    $(selector).disabled = locked;
+  });
+  $('#note-lock').hidden = !locked;
+  $('#note-lock').textContent = locked ? `Запис закритий до ${new Date(note.capsuleUntil).toLocaleString('uk-UA')}. Відкрити його можна в розділі «Пам’ять».` : '';
   $('#save-status').textContent = '';
+  applyMood(note);
+  applyWriteSettings(note);
+  updateNoteMeta(note);
   renderNotes($('#note-search').value);
+  renderMemory();
+  renderWrite();
+  renderCanvas();
 }
 
-function clearEditor() {
+function clearWorkspace() {
   $('#note-title').value = '';
   $('#note-content').value = '';
   $('#note-tags').value = '';
+  $('#note-mood').value = '🟢';
+  $('#note-location').value = '';
+  $('#note-lock').hidden = true;
   $('#save-status').textContent = '';
+  $('#note-meta').textContent = '';
+  $('#workspace').style.background = 'linear-gradient(135deg, #fff 0%, #c8ff4d33 100%)';
+  renderCanvas();
 }
 
 function saveActiveNote() {
   const note = activeNote();
-  if (!note) return;
+  if (!note || isLocked(note)) return;
   note.title = $('#note-title').value;
   note.content = $('#note-content').value;
   note.tags = $('#note-tags').value.split(',').map((tag) => tag.trim()).filter(Boolean);
+  note.mood = $('#note-mood').value;
+  note.location = $('#note-location').value;
   note.updatedAt = now();
   persist();
   $('#save-status').textContent = 'Збережено';
+  applyMood(note);
+  updateNoteMeta(note);
 }
 
-$('#new-notebook-form').addEventListener('submit', (event) => {
+function updateNoteMeta(note) {
+  $('#note-meta').textContent = [new Date(note.createdAt).toLocaleString('uk-UA'), note.mood, note.location, note.archived ? 'архів' : ''].filter(Boolean).join(' · ');
+}
+
+function applyMood(note) {
+  const color = moodColors[note.mood] || moodColors['🟢'];
+  $('#workspace').style.background = `linear-gradient(135deg, #fff 0%, ${color}33 100%)`;
+}
+
+function defaultMood() {
+  const hour = new Date().getHours();
+  return hour < 6 || hour >= 22 ? '🌙' : '🟢';
+}
+
+$('#new-folder-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  const input = $('#new-notebook-title');
+  const input = $('#new-folder-title');
   const title = input.value.trim();
   if (!title) return;
-  const notebook = {
-    id: uid(),
-    title,
-    color: palette[state.notebooks.length % palette.length],
-    notes: []
-  };
-  state.notebooks.push(notebook);
+  const folder = { id: uid(), title, color: palette[state.folders.length % palette.length], createdAt: now() };
+  state.folders.push(folder);
   persist();
   input.value = '';
-  renderNotebooks();
-  openNotebook(notebook.id);
+  renderFolders();
+  openFolder(folder.id);
 });
 
 $('#new-note-btn').addEventListener('click', () => {
-  const notebook = activeNotebook();
-  if (!notebook) return;
-  const note = { id: uid(), title: 'Нова нотатка', content: '', tags: [], updatedAt: now() };
-  notebook.notes.unshift(note);
+  const folder = activeFolder();
+  if (!folder) return;
+  const note = normalizeNote({ id: uid(), title: 'Новий запис', content: '', tags: [], mood: defaultMood(), createdAt: now(), updatedAt: now() }, folder.id);
+  state.notes.push(note);
   persist();
   openNote(note.id);
+  showTab('note');
 });
 
 $('#delete-note').addEventListener('click', () => {
-  const notebook = activeNotebook();
   const note = activeNote();
-  if (!notebook || !note || !window.confirm('Видалити нотатку?')) return;
-  notebook.notes = notebook.notes.filter((item) => item.id !== note.id);
+  if (!note || !window.confirm('Видалити запис?')) return;
+  state.notes = state.notes.filter((item) => item.id !== note.id);
   state.activeNoteId = null;
   persist();
-  clearEditor();
+  clearWorkspace();
   renderNotes($('#note-search').value);
 });
 
 $('#note-search').addEventListener('input', (event) => renderNotes(event.target.value));
-['#note-title', '#note-content', '#note-tags'].forEach((selector) => {
+['#note-title', '#note-content', '#note-tags', '#note-mood', '#note-location'].forEach((selector) => {
   $(selector).addEventListener('input', saveActiveNote);
   $(selector).addEventListener('change', () => renderNotes($('#note-search').value));
+});
+
+function showTab(name) {
+  $$('.workspace-tab').forEach((button) => button.classList.toggle('active', button.dataset.tab === name));
+  $$('.tab-panel').forEach((panel) => panel.classList.toggle('active', panel.id === `tab-${name}`));
+  if (name === 'memory') renderMemory();
+  if (name === 'write') renderWrite();
+  if (name === 'canvas') renderCanvas();
+}
+
+$$('.workspace-tab').forEach((button) => button.addEventListener('click', () => showTab(button.dataset.tab)));
+
+function sameDate(a, b) {
+  return a.toDateString() === b.toDateString();
+}
+
+function toLocalInputValue(iso) {
+  const date = new Date(iso);
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+
+function renderMemory() {
+  const note = activeNote();
+  if (!note) return;
+  const cards = $('#memory-cards');
+  cards.innerHTML = '';
+  const yearAgo = new Date();
+  yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+  let oldNotes = folderNotes().filter((item) => item.id !== note.id && sameDate(new Date(item.createdAt), yearAgo));
+  if (!oldNotes.length) oldNotes = folderNotes().filter((item) => item.id !== note.id).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt)).slice(0, 2);
+  if (!oldNotes.length) {
+    const empty = document.createElement('p');
+    empty.className = 'hint';
+    empty.textContent = 'Поки тут тихо. Старі ідеї з’являться разом із часом.';
+    cards.append(empty);
+  }
+  oldNotes.forEach((item) => {
+    const card = document.createElement('div');
+    card.className = 'memory-card';
+    const title = document.createElement('strong');
+    title.textContent = item.title || 'Без назви';
+    const text = document.createElement('p');
+    text.textContent = item.content.slice(0, 180) || 'Без тексту';
+    const button = document.createElement('button');
+    button.className = 'btn ghost';
+    button.textContent = 'Відкрити';
+    button.addEventListener('click', () => {
+      openNote(item.id);
+      showTab('note');
+    });
+    card.append(title, text, button);
+    cards.append(card);
+  });
+  const notes = folderNotes();
+  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+  const thought = notes.length ? notes[dayOfYear % notes.length] : null;
+  $('#random-thought').textContent = thought ? (thought.content.slice(0, 180) || thought.title) : 'Створи запис, щоб з’явилася випадкова думка дня.';
+  $('#capsule-date').value = note.capsuleUntil ? toLocalInputValue(note.capsuleUntil) : '';
+  $('#temporary-note').checked = note.temporary;
+  $('#capsule-status').textContent = isLocked(note) ? `Закрито до ${new Date(note.capsuleUntil).toLocaleString('uk-UA')}.` : '';
+}
+
+$('#set-capsule').addEventListener('click', () => {
+  const note = activeNote();
+  const value = $('#capsule-date').value;
+  if (!note || !value) {
+    $('#capsule-status').textContent = 'Вибери дату й час.';
+    return;
+  }
+  note.capsuleUntil = new Date(value).toISOString();
+  persist();
+  openNote(note.id);
+  showTab('memory');
+  $('#capsule-status').textContent = 'Запис закрито до обраної дати.';
+});
+
+$('#clear-capsule').addEventListener('click', () => {
+  const note = activeNote();
+  if (!note) return;
+  note.capsuleUntil = null;
+  persist();
+  openNote(note.id);
+  showTab('memory');
+  $('#capsule-status').textContent = 'Запис відкритий.';
+});
+
+$('#temporary-note').addEventListener('change', (event) => {
+  const note = activeNote();
+  if (!note) return;
+  note.temporary = event.target.checked;
+  note.expiresAt = note.temporary ? new Date(Date.now() + 86400000).toISOString() : null;
+  if (!note.temporary) note.archived = false;
+  persist();
+  $('#capsule-status').textContent = note.temporary ? 'Тимчасовий запис переміститься в архів через 24 години.' : 'Запис більше не тимчасовий.';
+});
+
+function dateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function renderHeatmap() {
+  const container = $('#activity-heatmap');
+  container.innerHTML = '';
+  const counts = {};
+  folderNotes().forEach((note) => {
+    const key = dateKey(new Date(note.createdAt));
+    counts[key] = (counts[key] || 0) + 1;
+  });
+  for (let offset = 83; offset >= 0; offset -= 1) {
+    const date = new Date();
+    date.setDate(date.getDate() - offset);
+    const key = dateKey(date);
+    const count = counts[key] || 0;
+    const cell = document.createElement('div');
+    cell.className = 'heat-cell';
+    cell.dataset.level = String(Math.min(4, count));
+    cell.title = `${key}: ${count} записів`;
+    container.append(cell);
+  }
+}
+
+function applyWriteSettings(note) {
+  $('#note-content').classList.toggle('blurred', Boolean(note.blurPrevious));
+}
+
+function renderWrite() {
+  const note = activeNote();
+  if (!note) return;
+  $('#blur-previous').checked = note.blurPrevious;
+  $('#note-location').value = note.location;
+  const remaining = Math.ceil((note.typewriterUntil - Date.now()) / 60000);
+  $('#typewriter-status').textContent = remaining > 0 ? `Режим письма активний ще ${remaining} хв.` : '';
+  renderHeatmap();
+}
+
+$('#start-typewriter').addEventListener('click', () => {
+  const note = activeNote();
+  if (!note) return;
+  const minutes = Number($('#typewriter-duration').value);
+  note.typewriterUntil = Date.now() + minutes * 60000;
+  note.blurPrevious = $('#blur-previous').checked;
+  persist();
+  applyWriteSettings(note);
+  renderWrite();
+  $('#typewriter-status').textContent = `Режим письма увімкнено на ${minutes} хвилин.`;
+});
+
+$('#blur-previous').addEventListener('change', (event) => {
+  const note = activeNote();
+  if (!note) return;
+  note.blurPrevious = event.target.checked;
+  persist();
+  applyWriteSettings(note);
+});
+
+$('#note-content').addEventListener('keydown', (event) => {
+  const note = activeNote();
+  if (!note || note.typewriterUntil <= Date.now()) return;
+  if (event.key === 'Backspace' || event.key === 'Delete') {
+    event.preventDefault();
+    const remaining = Math.ceil((note.typewriterUntil - Date.now()) / 60000);
+    $('#typewriter-status').textContent = `Backspace заблоковано ще ${remaining} хв.`;
+  }
+});
+
+$('#locate-note').addEventListener('click', () => {
+  const note = activeNote();
+  if (!note) return;
+  if (!navigator.geolocation) {
+    $('#location-status').textContent = 'Браузер не підтримує геолокацію.';
+    return;
+  }
+  $('#location-status').textContent = 'Визначаю локацію...';
+  navigator.geolocation.getCurrentPosition((position) => {
+    note.location = `📍 ${position.coords.latitude.toFixed(2)}, ${position.coords.longitude.toFixed(2)}`;
+    persist();
+    renderWrite();
+    updateNoteMeta(note);
+    $('#location-status').textContent = 'Локацію додано до запису.';
+  }, () => {
+    $('#location-status').textContent = 'Дозвіл на геолокацію не отримано.';
+  });
+});
+
+function getCanvasPoint(event) {
+  const canvas = $('#freeform-canvas');
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (event.clientX - rect.left) * (canvas.width / rect.width),
+    y: (event.clientY - rect.top) * (canvas.height / rect.height)
+  };
+}
+
+function roundedRect(ctx, x, y, width, height, radius) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + width, y, x + width, y + height, radius);
+  ctx.arcTo(x + width, y + height, x, y + height, radius);
+  ctx.arcTo(x, y + height, x, y, radius);
+  ctx.arcTo(x, y, x + width, y, radius);
+  ctx.closePath();
+}
+
+function drawCanvasItem(ctx, item) {
+  if (item.type === 'draw') {
+    if (!item.points.length) return;
+    ctx.strokeStyle = item.color || '#151515';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(item.points[0].x, item.points[0].y);
+    item.points.slice(1).forEach((point) => ctx.lineTo(point.x, point.y));
+    ctx.stroke();
+  }
+  if (item.type === 'arrow') {
+    const angle = Math.atan2(item.y2 - item.y1, item.x2 - item.x1);
+    ctx.strokeStyle = '#151515';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(item.x1, item.y1);
+    ctx.lineTo(item.x2, item.y2);
+    ctx.lineTo(item.x2 - 14 * Math.cos(angle - Math.PI / 6), item.y2 - 14 * Math.sin(angle - Math.PI / 6));
+    ctx.moveTo(item.x2, item.y2);
+    ctx.lineTo(item.x2 - 14 * Math.cos(angle + Math.PI / 6), item.y2 - 14 * Math.sin(angle + Math.PI / 6));
+    ctx.stroke();
+  }
+  if (item.type === 'sticker') {
+    ctx.font = '48px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(item.emoji, item.x, item.y);
+  }
+  if (item.type === 'note') {
+    roundedRect(ctx, item.x, item.y, 190, 84, 14);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.strokeStyle = '#151515';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#151515';
+    ctx.font = '16px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(item.text.slice(0, 28), item.x + 95, item.y + 42);
+  }
+}
+
+function renderCanvas() {
+  const canvas = $('#freeform-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const note = activeNote();
+  if (!note) return;
+  note.canvasItems.forEach((item) => drawCanvasItem(ctx, item));
+  if (canvasDrawing) drawCanvasItem(ctx, canvasDrawing);
+}
+
+$$('.canvas-tool').forEach((button) => button.addEventListener('click', () => {
+  canvasTool = button.dataset.tool;
+  $$('.canvas-tool').forEach((item) => item.classList.toggle('active', item === button));
+}));
+
+$('#freeform-canvas').addEventListener('pointerdown', (event) => {
+  const note = activeNote();
+  if (!note) return;
+  const point = getCanvasPoint(event);
+  if (canvasTool === 'draw') canvasDrawing = { type: 'draw', color: '#151515', points: [point] };
+  if (canvasTool === 'arrow') canvasDrawing = { type: 'arrow', x1: point.x, y1: point.y, x2: point.x, y2: point.y };
+  if (canvasTool === 'sticker') {
+    note.canvasItems.push({ type: 'sticker', x: point.x, y: point.y, emoji: note.mood || '✴️' });
+    persist();
+    renderCanvas();
+  }
+  if (canvasTool === 'note') {
+    const text = window.prompt('Текст нотатки на полотні');
+    if (text) {
+      note.canvasItems.push({ type: 'note', x: point.x, y: point.y, text });
+      persist();
+      renderCanvas();
+    }
+  }
+});
+
+$('#freeform-canvas').addEventListener('pointermove', (event) => {
+  if (!canvasDrawing) return;
+  const point = getCanvasPoint(event);
+  if (canvasDrawing.type === 'draw') canvasDrawing.points.push(point);
+  if (canvasDrawing.type === 'arrow') {
+    canvasDrawing.x2 = point.x;
+    canvasDrawing.y2 = point.y;
+  }
+  renderCanvas();
+});
+
+$('#freeform-canvas').addEventListener('pointerup', () => {
+  const note = activeNote();
+  if (!note || !canvasDrawing) return;
+  note.canvasItems.push(canvasDrawing);
+  canvasDrawing = null;
+  persist();
+  renderCanvas();
+});
+
+$('#clear-canvas').addEventListener('click', () => {
+  const note = activeNote();
+  if (!note || !window.confirm('Очистити полотно запису?')) return;
+  note.canvasItems = [];
+  persist();
+  renderCanvas();
 });
 
 async function aiRequest(path, payload) {
@@ -944,16 +942,6 @@ function aiErrorMessage(error) {
   if (error.message === 'AI_NOT_CONFIGURED') return 'AI ще не налаштовано. Додай MISTRAL_API_KEY на сервері або скористайся локальною кнопкою.';
   if (error.message === 'PROMPT_REQUIRED') return 'Спочатку опиши, що створити.';
   return `Не вдалося створити: ${error.message}`;
-}
-
-function roundedRect(ctx, x, y, width, height, radius) {
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.arcTo(x + width, y, x + width, y + height, radius);
-  ctx.arcTo(x + width, y + height, x, y + height, radius);
-  ctx.arcTo(x, y + height, x, y, radius);
-  ctx.arcTo(x, y, x + width, y, radius);
-  ctx.closePath();
 }
 
 function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -1022,11 +1010,7 @@ $('#sticker-ai').addEventListener('click', async () => {
   }
   status.textContent = 'Генерую стікер...';
   try {
-    const data = await aiRequest('/api/ai/sticker', {
-      prompt,
-      emoji: $('#sticker-emoji').value,
-      color: $('#sticker-color').value
-    });
+    const data = await aiRequest('/api/ai/sticker', { prompt, emoji: $('#sticker-emoji').value, color: $('#sticker-color').value });
     setStickerPreview(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(data.svg)}`, 'svg');
     status.textContent = 'AI-стікер готовий.';
   } catch (error) {
@@ -1132,8 +1116,7 @@ function showMiniApp(html, statusSelector) {
 }
 
 $('#mini-app-local').addEventListener('click', () => {
-  const template = $('#mini-app-template').value;
-  showMiniApp(miniAppTemplates[template](), '#mini-app-status');
+  showMiniApp(miniAppTemplates[$('#mini-app-template').value](), '#mini-app-status');
 });
 
 $('#mini-app-ai').addEventListener('click', async () => {
@@ -1152,8 +1135,36 @@ $('#mini-app-ai').addEventListener('click', async () => {
   }
 });
 
-renderNotebooks();
-showView('notebooks');
+async function runAssistant(mode) {
+  const note = activeNote();
+  const content = ($('#assistant-input').value.trim() || note?.content || '').trim();
+  const status = $('#assistant-status');
+  const output = $('#assistant-output');
+  if (!content) {
+    status.textContent = 'Додай текст запису або встав його окремо.';
+    return;
+  }
+  status.textContent = 'Аналізую...';
+  try {
+    const data = await aiRequest('/api/ai/assistant', { mode, content });
+    output.textContent = data.result;
+    status.textContent = 'Готово.';
+  } catch (error) {
+    if (error.message === 'AI_NOT_CONFIGURED' && mode === 'tasks') {
+      output.textContent = content.split('\n').filter(Boolean).map((line) => `- ${line.replace(/^[-•\d.\s]+/, '')}`).join('\n');
+      status.textContent = 'Локальний варіант задач. Для AI потрібен сервер.';
+    } else {
+      status.textContent = aiErrorMessage(error);
+    }
+  }
+}
+
+$('#assistant-tasks').addEventListener('click', () => runAssistant('tasks'));
+$('#assistant-contradictions').addEventListener('click', () => runAssistant('contradictions'));
+
+archiveExpiredNotes();
+renderFolders();
+showView('home');
 
 </script>
   </body>

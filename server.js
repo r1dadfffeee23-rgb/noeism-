@@ -76,8 +76,19 @@ function extractHtml(content) {
 async function handleAi(req, res, path) {
   try {
     const body = await readBody(req);
-    const prompt = String(body.prompt || '').trim();
+    const prompt = String(body.prompt || body.content || '').trim();
     if (!prompt) return sendJson(res, 400, { error: 'PROMPT_REQUIRED' });
+    if (path === '/api/ai/assistant') {
+      const mode = body.mode === 'contradictions' ? 'contradictions' : 'tasks';
+      const instruction = mode === 'contradictions'
+        ? 'Find contradictions, uncertainties and repeated ideas in the user notes. Answer in Ukrainian with a short structured list.'
+        : 'Turn the chaotic user notes into a concise actionable task list in Ukrainian. Return only the list.';
+      const result = await askMistral([
+        { role: 'system', content: instruction },
+        { role: 'user', content: prompt }
+      ]);
+      return sendJson(res, 200, { result });
+    }
     if (path === '/api/ai/sticker') {
       const emoji = String(body.emoji || '✴️').slice(0, 8);
       const color = String(body.color || '#c8ff4d').replace(/[^a-zA-Z0-9#]/g, '').slice(0, 7);
@@ -111,7 +122,7 @@ async function handleAi(req, res, path) {
 
 const server = createServer(async (req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
-  if (req.method === 'POST' && (pathname === '/api/ai/sticker' || pathname === '/api/ai/mini-app')) {
+  if (req.method === 'POST' && (pathname === '/api/ai/sticker' || pathname === '/api/ai/mini-app' || pathname === '/api/ai/assistant')) {
     return handleAi(req, res, pathname);
   }
   if (req.method === 'GET' && pathname === '/api/health') {

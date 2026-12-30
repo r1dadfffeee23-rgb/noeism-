@@ -3,125 +3,210 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="noeism — мінімалістичний 3D-простір для нотаток, стікерів і міні-застосунків" />
-    <title>noeism — 3D нотатник</title>
+    <meta name="description" content="noeism — мінімалістичний простір для папок, записників і ідей" />
+    <title>noeism — записник</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" data-view="notebooks"><span class="brand-mark">✴️</span> noeism</a>
-      <nav class="nav" aria-label="Головна навігація">
-        <button class="nav-btn active" data-view="notebooks">Блокноти</button>
-        <button class="nav-btn" data-view="stickers">Sticker Studio</button>
-        <button class="nav-btn" data-view="cutout">Cutout</button>
-        <button class="nav-btn" data-view="mini-apps">Mini Apps</button>
-      </nav>
+      <a class="brand" href="#" data-view="home"><span class="brand-mark">✴️</span> noeism</a>
       <div class="status"><span class="status-dot"></span> локальний простір</div>
     </header>
 
     <main>
-      <section id="view-notebooks" class="view active">
+      <section id="view-home" class="view active">
         <div class="hero">
           <div>
-            <p class="eyebrow">✴️ 3D простір для нотаток</p>
+            <p class="eyebrow">✴️ 3D простір для ідей</p>
             <h1>Ідеї мають<br /><span>форму.</span></h1>
-            <p class="lead">Мінімалістичний 3D-блокнот для нотаток, стікерів, фото й маленьких застосунків.</p>
+            <p class="lead">Створи папку на головному екрані, а весь робочий простір записника — усередині.</p>
           </div>
           <div class="hero-symbols" aria-hidden="true"><span>🟢</span><span>◼️</span><span>⚡️</span></div>
         </div>
         <div class="section-head">
-          <h2>Твої блокноти</h2>
-          <form id="new-notebook-form" class="inline-form">
-            <input id="new-notebook-title" placeholder="Назва нового блокнота" required />
+          <h2>Твої папки</h2>
+          <form id="new-folder-form" class="inline-form">
+            <input id="new-folder-title" placeholder="Назва нової папки" required />
             <button class="btn primary" type="submit">＋ Створити</button>
           </form>
         </div>
-        <div id="notebook-shelf" class="notebook-shelf"></div>
+        <div id="folder-shelf" class="notebook-shelf"></div>
       </section>
 
       <section id="view-notebook" class="view">
         <div class="section-head">
-          <button class="btn ghost" data-view="notebooks">← Усі блокноти</button>
+          <button class="btn ghost" data-view="home">← Усі папки</button>
           <div id="notebook-title" class="notebook-title"></div>
-          <button id="new-note-btn" class="btn primary">＋ Нотатка</button>
+          <button id="new-note-btn" class="btn primary">＋ Запис</button>
         </div>
         <div class="notebook-layout">
           <aside class="notes-panel">
-            <input id="note-search" type="search" placeholder="Пошук нотаток..." />
+            <input id="note-search" type="search" placeholder="Пошук записів..." />
             <div id="notes-list" class="notes-list"></div>
           </aside>
-          <article class="editor">
-            <input id="note-title" class="title-input" placeholder="Заголовок" />
-            <textarea id="note-content" placeholder="Почни писати..."></textarea>
-            <div class="editor-footer">
-              <input id="note-tags" placeholder="теги через кому" />
-              <span id="save-status"></span>
-              <button id="delete-note" class="btn danger">Видалити</button>
+          <article id="workspace" class="workspace">
+            <div class="workspace-head">
+              <input id="note-title" class="title-input" placeholder="Заголовок запису" />
+              <div class="workspace-actions">
+                <span id="save-status"></span>
+                <button id="delete-note" class="btn danger">Видалити</button>
+              </div>
+            </div>
+            <div id="note-lock" class="note-lock" hidden></div>
+            <nav class="workspace-nav" aria-label="Розділи записника">
+              <button class="workspace-tab active" data-tab="note">Нотатка</button>
+              <button class="workspace-tab" data-tab="memory">Пам’ять</button>
+              <button class="workspace-tab" data-tab="write">Письмо</button>
+              <button class="workspace-tab" data-tab="canvas">Полотно</button>
+              <button class="workspace-tab" data-tab="stickers">Стікери</button>
+              <button class="workspace-tab" data-tab="cutout">Cutout</button>
+              <button class="workspace-tab" data-tab="mini-apps">Mini Apps</button>
+              <button class="workspace-tab" data-tab="assistant">AI</button>
+            </nav>
+
+            <div id="tab-note" class="tab-panel active">
+              <div class="panel">
+                <div class="field-row">
+                  <label>Настрій
+                    <select id="note-mood">
+                      <option value="🟢">🟢 спокій</option>
+                      <option value="⚡️">⚡️ енергія</option>
+                      <option value="🌧️">🌧️ дощ</option>
+                      <option value="🔥">🔥 натхнення</option>
+                      <option value="🌙">🌙 тиша</option>
+                      <option value="◼️">◼️ нейтрально</option>
+                    </select>
+                  </label>
+                  <label>Теги<input id="note-tags" placeholder="теги через кому" /></label>
+                </div>
+                <textarea id="note-content" placeholder="Почни писати..."></textarea>
+                <div class="editor-footer"><span id="note-meta" class="hint"></span></div>
+              </div>
+            </div>
+
+            <div id="tab-memory" class="tab-panel">
+              <div class="panel">
+                <h3>Цей день рік тому</h3>
+                <div id="memory-cards" class="memory-cards"></div>
+              </div>
+              <div class="panel">
+                <h3>Випадкова думка дня</h3>
+                <p id="random-thought" class="hint"></p>
+              </div>
+              <div class="panel">
+                <h3>Капсула часу</h3>
+                <label>Відкрити запис<input id="capsule-date" type="datetime-local" /></label>
+                <div class="button-row">
+                  <button id="set-capsule" class="btn primary">Закрити до дати</button>
+                  <button id="clear-capsule" class="btn ghost">Розкрити</button>
+                </div>
+                <p id="capsule-status" class="status-text"></p>
+                <label class="checkbox"><input id="temporary-note" type="checkbox" /> Тимчасовий запис на 24 години</label>
+              </div>
+            </div>
+
+            <div id="tab-write" class="tab-panel">
+              <div class="panel">
+                <h3>Режим письма</h3>
+                <div class="field-row">
+                  <label>Тривалість
+                    <select id="typewriter-duration"><option value="5">5 хвилин</option><option value="10">10 хвилин</option></select>
+                  </label>
+                  <label class="checkbox"><input id="blur-previous" type="checkbox" /> Розмивати попередній текст</label>
+                </div>
+                <button id="start-typewriter" class="btn primary">Увімкнути режим</button>
+                <p id="typewriter-status" class="status-text"></p>
+              </div>
+              <div class="panel">
+                <h3>Атмосфера</h3>
+                <label>Локація або контекст<input id="note-location" placeholder="Наприклад: під дощем" /></label>
+                <button id="locate-note" class="btn">Визначити локацію</button>
+                <p id="location-status" class="status-text"></p>
+              </div>
+              <div class="panel">
+                <h3>Графік активності</h3>
+                <div id="activity-heatmap" class="heatmap"></div>
+              </div>
+            </div>
+
+            <div id="tab-canvas" class="tab-panel">
+              <div class="panel">
+                <div class="button-row">
+                  <button class="btn canvas-tool active" data-tool="draw">✎ Малювати</button>
+                  <button class="btn canvas-tool" data-tool="arrow">↗ Стрілка</button>
+                  <button class="btn canvas-tool" data-tool="sticker">✴️ Стікер</button>
+                  <button class="btn canvas-tool" data-tool="note">▣ Нотатка</button>
+                  <button id="clear-canvas" class="btn danger">Очистити</button>
+                </div>
+                <canvas id="freeform-canvas" width="900" height="560"></canvas>
+                <p class="hint">Вибери інструмент і працюй безпосередньо на полотні запису.</p>
+              </div>
+            </div>
+
+            <div id="tab-stickers" class="tab-panel">
+              <div class="tool-grid">
+                <div class="panel">
+                  <label>Опис стікера<textarea id="sticker-prompt" placeholder="Наприклад: косий котик із зеленою зіркою"></textarea></label>
+                  <div class="field-row">
+                    <label>Емодзі<input id="sticker-emoji" value="🟢" maxlength="4" /></label>
+                    <label>Колір<input id="sticker-color" type="color" value="#c8ff4d" /></label>
+                  </div>
+                  <div class="button-row">
+                    <button id="sticker-ai" class="btn primary">✦ Створити з AI</button>
+                    <button id="sticker-local" class="btn">Локальний варіант</button>
+                  </div>
+                  <p id="sticker-status" class="status-text"></p>
+                </div>
+                <div class="panel preview-panel">
+                  <div id="sticker-preview" class="sticker-preview"><span>✴️</span><p>Тут з’явиться стікер</p></div>
+                  <button id="sticker-download" class="btn" disabled>Завантажити</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-cutout" class="tab-panel">
+              <div class="tool-grid">
+                <div class="panel">
+                  <label class="file-label">Фото<input id="cutout-file" type="file" accept="image/*" /></label>
+                  <button id="cutout-remove" class="btn primary" disabled>Вирізати фон</button>
+                  <p class="hint">Фон видаляється локально у браузері.</p>
+                  <button id="cutout-download" class="btn" disabled>Завантажити PNG</button>
+                </div>
+                <div class="panel preview-panel"><canvas id="cutout-canvas" width="640" height="480"></canvas></div>
+              </div>
+            </div>
+
+            <div id="tab-mini-apps" class="tab-panel">
+              <div class="tool-grid">
+                <div class="panel">
+                  <label>Що має робити застосунок?<textarea id="mini-app-prompt" placeholder="Лічильник із зеленою кнопкою"></textarea></label>
+                  <label>Локальний шаблон
+                    <select id="mini-app-template"><option value="counter">Лічильник</option><option value="timer">Таймер</option><option value="note">Швидка нотатка</option></select>
+                  </label>
+                  <div class="button-row">
+                    <button id="mini-app-ai" class="btn primary">✦ Створити з AI</button>
+                    <button id="mini-app-local" class="btn">Локальний шаблон</button>
+                  </div>
+                  <p id="mini-app-status" class="status-text"></p>
+                </div>
+                <div class="panel preview-panel"><iframe id="mini-app-preview" title="Міні-застосунок" sandbox="allow-scripts"></iframe></div>
+              </div>
+            </div>
+
+            <div id="tab-assistant" class="tab-panel">
+              <div class="panel">
+                <h3>AI-асистент запису</h3>
+                <p class="hint">Використовує текст поточного запису або власний вставлений текст.</p>
+                <div class="button-row">
+                  <button id="assistant-tasks" class="btn primary">Перетворити хаос на задачі</button>
+                  <button id="assistant-contradictions" class="btn">Знайти суперечності</button>
+                </div>
+                <textarea id="assistant-input" placeholder="Або встав текст окремо..."></textarea>
+                <div id="assistant-output" class="assistant-output"></div>
+                <p id="assistant-status" class="status-text"></p>
+              </div>
             </div>
           </article>
-        </div>
-      </section>
-
-      <section id="view-stickers" class="view">
-        <div class="section-head">
-          <div><p class="eyebrow">AI Sticker Studio</p><h2>Створи свій стікер</h2></div>
-        </div>
-        <div class="tool-grid">
-          <div class="panel">
-            <label>Опис стікера<textarea id="sticker-prompt" placeholder="Наприклад: косий котик із зеленою зіркою"></textarea></label>
-            <div class="field-row">
-              <label>Емодзі<input id="sticker-emoji" value="🟢" maxlength="4" /></label>
-              <label>Колір<input id="sticker-color" type="color" value="#c8ff4d" /></label>
-            </div>
-            <div class="button-row">
-              <button id="sticker-ai" class="btn primary">✦ Створити з AI</button>
-              <button id="sticker-local" class="btn">Локальний варіант</button>
-            </div>
-            <p id="sticker-status" class="status-text"></p>
-          </div>
-          <div class="panel preview-panel">
-            <div id="sticker-preview" class="sticker-preview"><span>✴️</span><p>Тут з’явиться стікер</p></div>
-            <button id="sticker-download" class="btn" disabled>Завантажити</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="view-cutout" class="view">
-        <div class="section-head">
-          <div><p class="eyebrow">Cutout</p><h2>Виріж об’єкт із фото</h2></div>
-        </div>
-        <div class="tool-grid">
-          <div class="panel">
-            <label class="file-label">Фото<input id="cutout-file" type="file" accept="image/*" /></label>
-            <button id="cutout-remove" class="btn primary" disabled>Вирізати фон</button>
-            <p class="hint">Фон видаляється локально у браузері. Фото не завантажується на сервер.</p>
-            <button id="cutout-download" class="btn" disabled>Завантажити PNG</button>
-          </div>
-          <div class="panel preview-panel"><canvas id="cutout-canvas" width="640" height="480"></canvas></div>
-        </div>
-      </section>
-
-      <section id="view-mini-apps" class="view">
-        <div class="section-head">
-          <div><p class="eyebrow">Mini App Builder</p><h2>Створи міні-застосунок</h2></div>
-        </div>
-        <div class="tool-grid">
-          <div class="panel">
-            <label>Що має робити застосунок?<textarea id="mini-app-prompt" placeholder="Лічильник із зеленою кнопкою"></textarea></label>
-            <label>Локальний шаблон
-              <select id="mini-app-template">
-                <option value="counter">Лічильник</option>
-                <option value="timer">Таймер</option>
-                <option value="note">Швидка нотатка</option>
-              </select>
-            </label>
-            <div class="button-row">
-              <button id="mini-app-ai" class="btn primary">✦ Створити з AI</button>
-              <button id="mini-app-local" class="btn">Локальний шаблон</button>
-            </div>
-            <p id="mini-app-status" class="status-text"></p>
-          </div>
-          <div class="panel preview-panel"><iframe id="mini-app-preview" title="Міні-застосунок" sandbox="allow-scripts"></iframe></div>
         </div>
       </section>
     </main>
